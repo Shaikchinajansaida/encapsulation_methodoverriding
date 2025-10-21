@@ -1,0 +1,146 @@
+class Grandparent:
+    def method(self):
+        print("grand parent method")
+class Parent(Grandparent):
+    def method(self):
+        print("parent method")
+class Child(Parent):
+    def method(self):
+        print("Child method")
+obj=Child()
+parent1=Parent()
+obj.method()
+parent1.method()
+
+class Parent1:
+    def method(self):
+        print("this is parent1 method")
+class Parent2:
+    def method(self):
+        print("this is parent2 method")
+class Child(Parent1,Parent2):
+    pass
+obj=Child()
+obj.method()
+
+
+
+
+# calling parent method 1st way  
+# Parent_classname.method_name(self,arg)
+class Parent:
+    def method(self):
+        print("this is parent method")
+class Child(Parent):
+    def method(self):
+        Parent.method(self)
+        print("thisb is child method")
+obj=Child()
+obj.method()
+
+#  calling parent method 2nd way
+# super().method_name(arg)
+class Parent:
+    def method(self):
+        print("this is parent method")
+class Child(Parent):
+    def method(self):
+        super().method()
+        print("thisb is child method")
+obj=Child()
+obj.method()
+
+
+
+'''
+wrapping of variables methods in a single unit is called Encapsulation 
+public
+private__
+protected_
+'''
+
+'''
+Why Encapsulation?
+
+To protect data from being modified accidentally.
+
+To control access to class variables and methods.
+
+To make code more secure and modular.'''
+
+class demo():
+    def __init__(self,a,b):
+        self.__a=a
+        self._b=b
+class demo2(demo):
+    def output(self):
+        print(self._b)
+d=demo2(3,4)
+d.output()
+
+
+
+class Student:
+    def __init__(self, name, marks):
+        self.name = name          # Public variable
+        self._marks = marks       # Protected variable
+        self.__grade = "A"        # Private variable
+
+    def display_info(self):
+        print(f"Name: {self.name}")
+        print(f"Marks: {self._marks}")
+        print(f"Grade: {self.__grade}")
+
+    # Getter method for private variable
+    def get_grade(self):
+        return self.__grade
+
+    # Setter method for private variable
+    def set_grade(self, grade):
+        if grade in ['A', 'B', 'C', 'D', 'F']:
+            self.__grade = grade
+        else:
+            print("Invalid Grade!")
+
+# Create object
+s1 = Student("Jan", 90)
+
+# Accessing public variable
+print(s1.name)
+
+# Accessing protected variable
+print(s1._marks)
+
+# Trying to access private variable directly
+# print(s1.__grade)    AttributeError
+
+# Accessing private variable via getter
+print(s1.get_grade())
+
+# Modifying private variable via setter
+s1.set_grade("B")
+print(s1.get_grade())
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
